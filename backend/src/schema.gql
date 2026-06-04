@@ -1,0 +1,353 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+  WALLET
+}
+
+enum BackgroundType {
+  GRADIENT
+  IMAGE
+  PATTERN
+  SOLID
+}
+
+type CardElement {
+  content: String
+  createdAt: DateTime!
+  cropConfig: CropConfigType
+  deletedAt: DateTime
+  fillColor: String
+  fontColor: String
+  fontFamily: String
+  fontSize: Float
+  fontWeight: Int
+  height: Float!
+  id: ID!
+  imageFilter: ImageFilterType
+  imageUrl: String
+  isItalic: Boolean
+  isLocked: Boolean!
+  isUnderline: Boolean
+  isVisible: Boolean!
+  letterSpacing: Float
+  lineHeight: Float
+  opacity: Float!
+  rotation: Float!
+  shapeType: ShapeType
+  slide: CardSlide
+  slideId: String
+  strokeColor: String
+  strokeWidth: Float
+  textAlign: TextAlign
+  textShadow: TextShadowType
+  type: ElementType!
+  updatedAt: DateTime!
+  width: Float!
+  x: Float!
+  y: Float!
+  zIndex: Int!
+}
+
+type CardNews {
+  createdAt: DateTime!
+  creator: User
+  creatorId: String
+  deletedAt: DateTime
+  description: String
+  id: ID!
+  isPublic: Boolean!
+  isTemplate: Boolean!
+  likeCount: Int!
+  slides: [CardSlide!]
+  status: CardNewsStatus!
+  tags: [String!]
+  thumbnailUrl: String
+  title: String
+  updatedAt: DateTime!
+  viewCount: Int!
+}
+
+enum CardNewsStatus {
+  ARCHIVED
+  DRAFT
+  PUBLISHED
+}
+
+type CardSlide {
+  bgColor: String
+  bgGradient: GradientConfigType
+  bgImageUrl: String
+  bgType: BackgroundType!
+  canvasHeight: Int!
+  canvasJson: String
+  canvasWidth: Int!
+  cardNews: CardNews
+  cardNewsId: String
+  createdAt: DateTime!
+  deletedAt: DateTime
+  elements: [CardElement!]
+  id: ID!
+  orderIndex: Int!
+  previewUrl: String
+  updatedAt: DateTime!
+}
+
+type CropConfigType {
+  height: Float!
+  width: Float!
+  x: Float!
+  y: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+enum ElementType {
+  IMAGE
+  SHAPE
+  STICKER
+  TEXT
+}
+
+type GetSlidesOutput {
+  errorCode: String
+  message: String
+  slides: [CardSlide!]
+  success: Boolean!
+}
+
+input GradientConfigInput {
+  direction: String!
+  stops: [GradientStopInput!]!
+  type: String
+}
+
+type GradientConfigType {
+  direction: String!
+  stops: [GradientStopType!]!
+  type: String
+}
+
+input GradientStopInput {
+  color: String!
+  position: Float!
+}
+
+type GradientStopType {
+  color: String!
+  position: Float!
+}
+
+type ImageFilterType {
+  blur: Float
+  brightness: Float
+  contrast: Float
+  grayscale: Float
+  saturation: Float
+  sepia: Boolean
+}
+
+type Mutation {
+  createCardNews(input: OnCreateCardNewsInput!): OnCreateCardNewsOutput!
+  createCardSlide(input: OnCreateCardSlideInput!): OnCreateCardSlideOutput!
+  deleteCardNews(input: OnDeleteCardNewsInput!): OnDeleteCardNewsOutput!
+  deleteCardSlide(id: String!): ReorderSlidesOutput!
+  duplicateCardNews(id: String!): OnCreateCardNewsOutput!
+  login(input: OnLoginInput!): OnLoginOutput!
+  register(input: OnRegisterInput!): OnLoginOutput!
+  reorderSlides(cardNewsId: String!, slideIds: [String!]!): ReorderSlidesOutput!
+  saveCanvasJson(canvasJson: String!, slideId: String!): OnUpdateCardSlideOutput!
+  updateCardNews(input: OnUpdateCardNewsInput!): OnUpdateCardNewsOutput!
+  updateCardSlide(input: OnUpdateCardSlideInput!): OnUpdateCardSlideOutput!
+  walletLogin(input: OnWalletLoginInput!): OnLoginOutput!
+}
+
+input OnCreateCardNewsInput {
+  description: String
+  tags: [String!]
+  title: String
+}
+
+type OnCreateCardNewsOutput {
+  cardNews: CardNews
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnCreateCardSlideInput {
+  bgColor: String
+  bgType: BackgroundType
+  canvasHeight: Int
+  canvasWidth: Int
+  cardNewsId: String!
+  orderIndex: Int
+}
+
+type OnCreateCardSlideOutput {
+  cardSlide: CardSlide
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnDeleteCardNewsInput {
+  id: String!
+}
+
+type OnDeleteCardNewsOutput {
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnGetCardNewsListInput {
+  isTemplate: Boolean
+  limit: Int! = 20
+  page: Int! = 1
+  search: String
+  status: CardNewsStatus
+}
+
+type OnGetCardNewsListOutput {
+  cardNewsList: [CardNews!]
+  errorCode: String
+  limit: Float
+  message: String
+  page: Float
+  success: Boolean!
+  total: Float
+  totalPages: Float
+}
+
+type OnGetCardNewsOutput {
+  cardNews: CardNews
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnLoginInput {
+  email: String!
+  password: String!
+}
+
+type OnLoginOutput {
+  accessToken: String
+  errorCode: String
+  message: String
+  refreshToken: String
+  success: Boolean!
+  user: User
+}
+
+input OnRegisterInput {
+  email: String!
+  nickname: String
+  password: String!
+}
+
+input OnUpdateCardNewsInput {
+  description: String
+  id: String!
+  isPublic: Boolean
+  isTemplate: Boolean
+  status: CardNewsStatus
+  tags: [String!]
+  thumbnailUrl: String
+  title: String
+}
+
+type OnUpdateCardNewsOutput {
+  cardNews: CardNews
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnUpdateCardSlideInput {
+  bgColor: String
+  bgGradient: GradientConfigInput
+  bgImageUrl: String
+  bgType: BackgroundType
+  canvasJson: String
+  id: String!
+  orderIndex: Int
+  previewUrl: String
+}
+
+type OnUpdateCardSlideOutput {
+  cardSlide: CardSlide
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+input OnWalletLoginInput {
+  message: String!
+  signature: String!
+  walletAddress: String!
+}
+
+type Query {
+  getCardNews(id: String!): OnGetCardNewsOutput!
+  getCardNewsList(input: OnGetCardNewsListInput!): OnGetCardNewsListOutput!
+  getSlidesByCardNews(cardNewsId: String!): GetSlidesOutput!
+  me: User!
+  nonce: String!
+}
+
+type ReorderSlidesOutput {
+  errorCode: String
+  message: String
+  success: Boolean!
+}
+
+enum ShapeType {
+  ARROW
+  CIRCLE
+  LINE
+  RECT
+  TRIANGLE
+}
+
+enum TextAlign {
+  CENTER
+  JUSTIFY
+  LEFT
+  RIGHT
+}
+
+type TextShadowType {
+  blur: Float!
+  color: String!
+  offsetX: Float!
+  offsetY: Float!
+}
+
+type User {
+  authProvider: AuthProvider!
+  avatarUrl: String
+  cardNewsList: [CardNews!]
+  createdAt: DateTime!
+  deletedAt: DateTime
+  email: String
+  id: ID!
+  isActive: Boolean!
+  nickname: String
+  password: String
+  role: UserRole!
+  updatedAt: DateTime!
+  walletAddress: String
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
